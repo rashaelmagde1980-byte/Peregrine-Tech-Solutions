@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Peregrine"
+version = "1.0.0"
+id = "artifacts/peregrine"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18428
+
+[services.development]
+run = "pnpm --filter @workspace/peregrine run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/peregrine", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/peregrine/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18428"
+BASE_PATH = "/"
