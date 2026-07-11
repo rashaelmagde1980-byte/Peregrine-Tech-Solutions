@@ -6,6 +6,7 @@ import { Route, Switch, Router as WouterRouter } from 'wouter';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { FaqWidget } from '@/components/widgets/FaqWidget';
+import { WhatsAppWidget } from '@/components/widgets/WhatsAppWidget';
 
 // Pages
 import Home from '@/pages/Home';
@@ -17,6 +18,7 @@ import About from '@/pages/About';
 import Contact from '@/pages/Contact';
 import SectorsHub from '@/pages/sectors/SectorsHub';
 import SectorPage from '@/pages/sectors/SectorPage';
+import WhatWeDo from '@/pages/WhatWeDo';
 
 const queryClient = new QueryClient();
 
@@ -27,6 +29,7 @@ function Router() {
       <div className="flex-1">
         <Switch>
           <Route path="/" component={Home} />
+          <Route path="/what-we-do" component={WhatWeDo} />
           <Route path="/services" component={Services} />
           <Route path="/products" component={Products} />
           <Route path="/achievements" component={Achievements} />
@@ -42,6 +45,7 @@ function Router() {
       </div>
       <Footer />
       <FaqWidget />
+      <WhatsAppWidget />
     </div>
   );
 }

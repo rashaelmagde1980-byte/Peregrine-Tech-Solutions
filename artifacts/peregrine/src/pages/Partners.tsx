@@ -1,18 +1,18 @@
 import React from "react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
 import { Link } from "wouter";
+import heroTechImg from "@assets/generated_images/hero-tech.jpg";
 
 export default function Partners() {
-  // Placeholder array for partners. In a real app, these would be logos.
-  const partners = Array.from({ length: 12 }).map((_, i) => `شريك استراتيجي ${i + 1}`);
+  const partners = Array.from({ length: 12 }).map((_, i) => `تحالف ${i + 1}`);
 
   return (
     <PageWrapper>
       <div className="bg-secondary text-white py-24 relative overflow-hidden">
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">شركاء النجاح</h1>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            نؤمن بقوة الشراكات لبناء منظومة تقنية متكاملة. نتعاون مع أفضل المؤسسات لنقدم لك الأفضل.
+          <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight">تحالفات القوة</h1>
+          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-medium">
+            في بيريجرين، لا نبرم عقوداً، بل نبني تحالفات لا تُقهر. ندمج طاقاتنا مع عمالقة السوق لابتكار قوى تقنية ضاربة.
           </p>
         </div>
       </div>
@@ -24,23 +24,25 @@ export default function Partners() {
             {partners.map((partner, idx) => (
               <div 
                 key={idx} 
-                className="bg-white border border-gray-100 h-32 rounded-2xl flex items-center justify-center grayscale hover:grayscale-0 hover:border-primary/30 hover:shadow-lg transition-all duration-300 cursor-pointer"
+                className="bg-white border-2 border-gray-100 h-40 rounded-3xl flex items-center justify-center grayscale hover:grayscale-0 hover:border-primary hover:shadow-2xl transition-all duration-500 cursor-pointer group"
               >
-                {/* Fallback to text if no image */}
-                <span className="font-bold text-gray-400 text-lg">{partner}</span>
+                <span className="font-black text-gray-400 text-2xl group-hover:text-primary transition-colors">{partner}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-24 bg-primary rounded-3xl p-12 text-center text-white relative overflow-hidden">
-            <div className="absolute inset-0 bg-[url('/attached_assets/generated_images/hero-tech.jpg')] opacity-10 bg-cover bg-center mix-blend-overlay" />
+          <div 
+            className="mt-32 rounded-[3rem] p-16 text-center text-white relative overflow-hidden bg-primary shadow-2xl"
+          >
+            <div className="absolute inset-0 opacity-20 bg-cover bg-center mix-blend-overlay" style={{ backgroundImage: `url(${heroTechImg})` }} />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent" />
             <div className="relative z-10">
-              <h2 className="text-3xl font-bold mb-4">كن أحد شركائنا</h2>
-              <p className="text-lg text-white/80 mb-8 max-w-2xl mx-auto">
-                نحن نبحث دائماً عن فرص للتعاون مع مزودي التكنولوجيا والخدمات لتقديم قيمة مضافة لعملائنا.
+              <h2 className="text-4xl md:text-5xl font-black mb-6 tracking-tight">كن قوة ضاربة في تحالفنا</h2>
+              <p className="text-xl text-white/90 mb-10 max-w-3xl mx-auto font-medium leading-relaxed">
+                نبحث عن الرواد، المبتكرين، والمتمردين على المألوف. انضم لشبكة تحالفات بيريجرين وضاعف من هيمنتك في السوق الرقمي.
               </p>
-              <Link href="/contact" className="inline-block bg-white text-primary font-bold px-8 py-3 rounded-xl hover:scale-105 transition-transform">
-                تواصل معنا للشراكة
+              <Link href="/contact" className="inline-block bg-white text-secondary font-black text-xl px-12 py-5 rounded-2xl hover:bg-accent hover:text-secondary hover:scale-105 transition-all shadow-xl">
+                ابدأ التحالف الاستراتيجي
               </Link>
             </div>
           </div>

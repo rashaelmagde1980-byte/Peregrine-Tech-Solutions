@@ -9,36 +9,36 @@ export default function Services() {
       id: "tic-solution",
       title: "حلول تقنية (Tic Solution)",
       icon: Zap,
-      desc: "تقنية حلول متكاملة ومبتكرة تخدم الشركات، مصممة بأعلى معايير الجودة لتواكب تسارع المستقبل. نحن نبني البنية التحتية الرقمية القوية التي تمكنك من المنافسة.",
-      features: ["تطوير البرمجيات المخصصة", "تكامل الأنظمة", "الحوسبة السحابية", "تحديث الأنظمة القديمة"]
+      desc: "نخلق تكنولوجيا ترعب منافسيك. نبني البنية التحتية الرقمية القوية التي تمكنك من السيطرة التامة على أدوات اللعبة.",
+      features: ["هندسة برمجيات مخصصة", "تكامل أنظمة عنيف", "بنية سحابية لا تسقط", "تحديث جذري للأنظمة القديمة"]
     },
     {
       id: "business-management",
       title: "إدارة الأعمال (Business Management)",
       icon: LineChart,
-      desc: "حلول شاملة لإدارة وتطوير الأعمال، تمنحك السيطرة الكاملة والرؤية الواضحة لنمو مؤسستك. أنظمة ERP متقدمة تربط جميع إدارات الشركة في منصة واحدة.",
-      features: ["أنظمة تخطيط الموارد (ERP)", "إدارة علاقات العملاء (CRM)", "أدوات تحليل الأداء", "أتمتة سير العمل"]
+      desc: "أنظمة إدارة لا ترحم العشوائية. حلول شاملة لإدارة وتطوير الأعمال تمنحك الرؤية الثاقبة والسيطرة المطلقة.",
+      features: ["أنظمة ERP تخترق الفوضى", "CRM يسيطر على عملائك", "تحليلات أداء بلا رحمة", "أتمتة تسحق الروتين"]
     },
     {
       id: "problem-solving",
       title: "حل المشكلات (Problem Solving)",
       icon: Brain,
-      desc: "حلول ذكية وسريعة لأصعب التحديات. نعتمد على التحليل الدقيق للبيانات لابتكار طرق غير تقليدية لحل عنق الزجاجة في العمليات التشغيلية.",
-      features: ["الاستشارات التقنية", "تحليل البيانات المعقدة", "هندسة العمليات العكسية", "إدارة الأزمات التقنية"]
+      desc: "نحطم العوائق. حلول ذكية وسريعة نعتمد فيها على التحليل الدقيق لابتكار طرق استراتيجية لحل أعقد الأزمات.",
+      features: ["استشارات تكسر الحواجز", "هندسة عكسية للعمليات", "تحليل أزمات فوري", "إصلاح جذري للاختناقات"]
     },
     {
       id: "cybersecurity",
-      title: "الحماية الاستباقية",
+      title: "أمن سيبراني صارم",
       icon: ShieldCheck,
-      desc: "لا ننتظر حدوث المشكلة لنعالجها. نوفر طبقات حماية متعددة تضمن سلامة بياناتك وتمنع الاختراقات قبل حدوثها.",
-      features: ["اختبار الاختراق", "مراقبة الأنظمة 24/7", "تشفير البيانات", "التوافق مع المعايير الأمنية"]
+      desc: "حصون رقمية هجومية، لا ننتظر الاختراق بل نبيده قبل أن يولد. طبقات حماية فولاذية لبياناتك الثمينة.",
+      features: ["هجمات اختراق أخلاقية", "مراقبة مسلحة 24/7", "تشفير عسكري", "تأمين بنية تحتية شامل"]
     },
     {
       id: "maintenance",
       title: "التشغيل والصيانة",
       icon: Cog,
-      desc: "دعم فني مستمر لضمان استمرارية الأعمال بكفاءة عالية وبدون توقف مفاجئ.",
-      features: ["عقود صيانة سنوية", "دعم فني فوري", "تحديثات دورية", "نسخ احتياطي آمن"]
+      desc: "دعم فني لا ينام. نضمن استمرارية أعمالك بقوة وفعالية لتستمر في حصد النتائج بدون ثانية توقف.",
+      features: ["دعم פني فوري وحاسم", "صيانة وقائية حادة", "ترقيات أنظمة فورية", "نسخ احتياطي مضاد للكوارث"]
     }
   ];
 
@@ -48,9 +48,9 @@ export default function Services() {
       <div className="bg-secondary text-white py-24 relative overflow-hidden">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white via-transparent to-transparent bg-[length:20px_20px]" />
         <div className="container relative z-10 mx-auto px-4 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6">خدماتنا المبتكرة</h1>
-          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
-            مجموعة متكاملة من الخدمات التقنية المصممة خصيصاً لدفع عجلة النمو والابتكار في مؤسستك.
+          <h1 className="text-5xl md:text-6xl font-black mb-6 tracking-tight">خدمات لا تقبل المساومة</h1>
+          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-medium">
+            نحن لا نقدم خدمات عادية. نحن نمدك بالترسانة التقنية اللازمة لاكتساح مجالك بقوة صقر البيريجرين.
           </p>
         </div>
       </div>
@@ -62,30 +62,30 @@ export default function Services() {
             {services.map((service, idx) => (
               <div key={service.id} className={`flex flex-col md:flex-row gap-12 items-center ${idx % 2 !== 0 ? 'md:flex-row-reverse' : ''}`}>
                 <div className="w-full md:w-1/2">
-                  <div className="bg-white p-8 rounded-3xl shadow-xl border border-gray-100 aspect-video flex items-center justify-center relative overflow-hidden group">
+                  <div className="bg-white p-8 rounded-[3rem] shadow-xl border border-gray-100 aspect-video flex items-center justify-center relative overflow-hidden group">
                     <div className="absolute inset-0 bg-primary/5 transform scale-0 group-hover:scale-100 transition-transform duration-500 rounded-full" />
-                    <service.icon className="w-32 h-32 text-primary relative z-10" strokeWidth={1} />
+                    <service.icon className="w-32 h-32 text-primary relative z-10 drop-shadow-sm group-hover:scale-110 transition-transform" strokeWidth={1.5} />
                   </div>
                 </div>
                 
                 <div className="w-full md:w-1/2 space-y-6">
-                  <h2 className="text-3xl font-bold text-secondary">{service.title}</h2>
-                  <p className="text-lg text-gray-600 leading-relaxed">
+                  <h2 className="text-4xl font-black text-secondary tracking-tight">{service.title}</h2>
+                  <p className="text-xl text-gray-600 leading-relaxed font-medium">
                     {service.desc}
                   </p>
                   
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                     {service.features.map((feature, fIdx) => (
                       <li key={fIdx} className="flex items-center gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-accent" />
-                        <span className="text-gray-700 font-medium">{feature}</span>
+                        <CheckCircle2 className="w-6 h-6 text-accent shrink-0" />
+                        <span className="text-gray-800 font-bold text-lg">{feature}</span>
                       </li>
                     ))}
                   </ul>
 
                   <div className="pt-6">
-                    <Link href="/contact" className="inline-flex font-bold text-primary hover:text-secondary transition-colors items-center gap-2">
-                      اطلب هذه الخدمة &larr;
+                    <Link href="/contact" className="inline-flex font-black text-primary hover:text-secondary text-lg transition-colors items-center gap-2">
+                      احصل على هذه القوة &larr;
                     </Link>
                   </div>
                 </div>
