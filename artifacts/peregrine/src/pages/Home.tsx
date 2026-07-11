@@ -1,116 +1,135 @@
 import React from "react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { ParallaxBg } from "@/components/layout/ParallaxBg";
 import { Link } from "wouter";
-import { Zap, Shield, Target, Award, ArrowUpRight, ArrowLeft } from "lucide-react";
+import { Zap, Target, Award, ArrowUpRight, ArrowLeft, ShieldCheck, Cog } from "lucide-react";
 import { motion } from "framer-motion";
 import heroTechImg from "@assets/generated_images/hero-tech.jpg";
+import bgMeshImg from "@assets/generated_images/bg-mesh.jpg";
 
 const SECTORS = [
-  { id: "education", title: "التعليم", desc: "نصنع منصات تعليمية ذكية تحرر المعرفة.", color: "bg-blue-50 text-blue-600" },
-  { id: "health", title: "الصحة", desc: "أنظمة رعاية صحية تقلل الأخطاء البشرية للصفر.", color: "bg-teal-50 text-teal-600" },
-  { id: "management", title: "الإدارة", desc: "أتمتة شاملة تمنحك السيطرة المطلقة.", color: "bg-purple-50 text-purple-600" },
-  { id: "cybersecurity", title: "الأمن السيبراني", desc: "حصون رقمية لا تُخترق لبنية تحتية آمنة.", color: "bg-slate-50 text-slate-800" },
-  { id: "smart-solutions", title: "الحلول الذكية", desc: "نجعل مصانعك ومبانيك تتحدث لغة البيانات.", color: "bg-orange-50 text-orange-600" },
-  { id: "ai", title: "الذكاء الاصطناعي", desc: "خوارزميات تحول الأرقام إلى قرارات حاسمة.", color: "bg-indigo-50 text-indigo-600" }
+  { id: "education", title: "التعليم", desc: "أنظمة تدير آلاف الطلاب وتراقب الأداء الأكاديمي لحظة بلحظة، دون أي أعطال في أوقات الذروة.", color: "bg-blue-50 text-blue-600 shadow-blue-500/20" },
+  { id: "health", title: "الصحة", desc: "سجلات طبية إلكترونية وحجوزات دقيقة تقلل من وقت الانتظار وتلغي الأخطاء الورقية تماماً.", color: "bg-teal-50 text-teal-600 shadow-teal-500/20" },
+  { id: "management", title: "الإدارة", desc: "أتمتة شاملة للموارد البشرية والمالية؛ لتتخذ قراراتك بناءً على تقارير حية، لا تخمينات.", color: "bg-purple-50 text-purple-600 shadow-purple-500/20" },
+  { id: "cybersecurity", title: "الأمن السيبراني", desc: "جدران حماية استباقية وتشفير معقد يضمن بقاء بيانات عملائك الحساسة بعيدة عن متناول المخترقين.", color: "bg-slate-50 text-slate-800 shadow-slate-500/20" },
+  { id: "smart-solutions", title: "الحلول الذكية", desc: "ربط أجهزة مصنعك أو منشأتك بإنترنت الأشياء (IoT) لتراقب استهلاك الطاقة وتتوقع الصيانة قبل حدوث العطل.", color: "bg-orange-50 text-orange-600 shadow-orange-500/20" },
+  { id: "ai", title: "الذكاء الاصطناعي", desc: "خوارزميات مخصصة تحلل تاريخ مبيعاتك وتتوقع اتجاهات السوق، لتسبق منافسيك بخطوة دائماً.", color: "bg-indigo-50 text-indigo-600 shadow-indigo-500/20" }
 ];
 
 export default function Home() {
   return (
     <PageWrapper>
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-secondary text-white">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 z-0">
-          <img 
-            src={heroTechImg} 
-            alt="Peregrine Technology" 
-            className="w-full h-full object-cover opacity-30 mix-blend-overlay"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-secondary via-secondary/95 to-secondary/80" />
-        </div>
+      <section className="relative min-h-[95vh] flex items-center justify-center overflow-hidden text-white">
+        <ParallaxBg 
+          src={heroTechImg} 
+          opacity={0.35} 
+          overlay="bg-gradient-to-r from-secondary/95 via-secondary/90 to-secondary/80 mix-blend-multiply" 
+        />
 
         <div className="container relative z-10 mx-auto px-4 pt-20 pb-20">
           <div className="max-w-4xl">
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 mb-6 backdrop-blur-sm"
+              transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full dark-glass-panel mb-8"
             >
-              <Zap className="w-4 h-4 text-accent" />
-              <span className="text-sm font-bold tracking-wide">السرعة التي تغير قواعد اللعبة</span>
+              <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+              <span className="text-sm font-bold tracking-wide text-white/90">هندسة تقنية للشركات الجادة</span>
             </motion.div>
             
             <motion.h1 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="text-5xl md:text-7xl font-black leading-[1.1] mb-6 tracking-tight"
+              transition={{ delay: 0.2, duration: 0.6, ease: "easeOut" }}
+              className="text-5xl md:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-glow"
             >
-              لا تواكب المستقبل. <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-primary">اصنعه معنا.</span>
+              نبني التكنولوجيا التي <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-accent">تُدير أعمالك بكفاءة.</span>
             </motion.h1>
 
             <motion.p 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              className="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl leading-relaxed"
+              transition={{ delay: 0.3, duration: 0.6, ease: "easeOut" }}
+              className="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl leading-relaxed font-medium"
             >
-              في بيريجرين، نبني بنية تحتية رقمية جريئة تمنحك تفوقاً تنافسياً لا يُقهر. حلول تقنية خارقة تحول التعقيد إلى قوة، وتدفع أعمالك للتحليق كالصقر.
+              في بيريجرين، نحن لا نبيع وعوداً تسويقية؛ نحن نصمم وننفذ بنية تحتية برمجية صلبة. من تأمين قواعد البيانات المعقدة إلى أتمتة الإدارة اليومية، نحن الشريك التقني الذي يحول التحديات التشغيلية العالقة إلى سلاسة مطلقة.
             </motion.p>
 
             <motion.div 
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              className="flex flex-wrap items-center gap-4"
+              transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
+              className="flex flex-wrap items-center gap-5"
             >
-              <Link href="/what-we-do" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-xl font-bold transition-all hover:scale-105 shadow-lg shadow-primary/30 flex items-center gap-2">
-                اكتشف ما نصنعه <ArrowLeft className="w-5 h-5" />
+              <Link href="/what-we-do" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-2xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_40px_-10px_rgba(0,119,255,0.6)] flex items-center gap-2">
+                تعرف على آلية عملنا <ArrowLeft className="w-5 h-5" />
               </Link>
-              <Link href="/contact" className="bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-xl font-bold transition-all border border-white/20">
-                اقدح شرارة التغيير
+              <Link href="/contact" className="dark-glass-panel hover:bg-white/10 text-white px-8 py-4 rounded-2xl font-bold transition-all hover:-translate-y-1">
+                تحدث مع خبرائنا
               </Link>
             </motion.div>
           </div>
         </div>
+        
+        {/* Scroll Indicator */}
+        <motion.div 
+          initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }}
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/50"
+        >
+          <span className="text-xs font-bold uppercase tracking-widest">اكتشف المزيد</span>
+          <div className="w-[1px] h-12 bg-white/20 overflow-hidden relative">
+            <motion.div 
+              animate={{ y: [0, 48] }} 
+              transition={{ repeat: Infinity, duration: 1.5, ease: "linear" }}
+              className="absolute top-0 left-0 w-full h-1/2 bg-accent" 
+            />
+          </div>
+        </motion.div>
       </section>
 
       {/* Sectors Preview */}
-      <section className="py-24 bg-gray-50">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-            <div className="max-w-2xl">
-              <h2 className="text-sm font-black text-primary mb-2 uppercase tracking-wider">قطاعاتنا</h2>
-              <h3 className="text-4xl md:text-5xl font-black text-secondary tracking-tight">نهيمن على المشهد التقني</h3>
-              <p className="text-lg text-gray-600 mt-4 leading-relaxed font-medium">نبني أسلحتك الرقمية في كل قطاع. من الرعاية الصحية للتعليم للأمن السيبراني، نمنحك التكنولوجيا التي تضعك في الصدارة.</p>
+      <section className="py-32 bg-gray-50 relative overflow-hidden">
+        {/* Subtle decorative background */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
+
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+            <div className="max-w-3xl">
+              <h2 className="text-sm font-black text-primary mb-3 uppercase tracking-widest">مجالات التخصص</h2>
+              <h3 className="text-4xl md:text-5xl font-black text-secondary tracking-tight leading-tight">حلول مصممة للقطاعات التي <br/> لا تحتمل التوقف.</h3>
+              <p className="text-lg text-gray-600 mt-6 leading-relaxed font-medium">
+                تقنياتنا لا تناسب الجميع. إنها مبنية خصيصاً للمؤسسات التي تعتمد في أرباحها وسمعتها على استقرار أنظمتها. نحن نزود هذه القطاعات بالصلابة التقنية التي تحتاجها.
+              </p>
             </div>
-            <Link href="/sectors" className="flex items-center gap-2 text-primary font-bold hover:gap-4 transition-all bg-white px-6 py-3 rounded-full shadow-sm border border-gray-100">
-              اخترق سوقك الآن <ArrowLeft className="w-5 h-5" />
+            <Link href="/sectors" className="flex items-center gap-2 text-secondary font-bold hover:text-primary transition-colors bg-white px-8 py-4 rounded-2xl shadow-sm border border-gray-200 hover:shadow-md hover:-translate-y-1">
+              عرض تفاصيل القطاعات <ArrowLeft className="w-5 h-5" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
             {SECTORS.map((sector, idx) => (
-              <Link key={sector.id} href={`/sectors/${sector.id}`} className="block">
+              <Link key={sector.id} href={`/sectors/${sector.id}`} className="block h-full">
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.05 }}
-                  className="bg-white p-6 md:p-8 rounded-3xl border border-gray-100 hover:border-primary/50 hover:shadow-2xl transition-all group h-full flex flex-col justify-between cursor-pointer"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-50px" }}
+                  transition={{ delay: idx * 0.1, duration: 0.5 }}
+                  className="bg-white p-8 md:p-10 rounded-[2rem] border border-gray-100 hover:border-primary/30 shadow-[0_4px_20px_rgb(0,0,0,0.03)] hover:shadow-[0_20px_40px_rgb(0,0,0,0.08)] transition-all duration-300 group h-full flex flex-col justify-between"
                 >
                   <div>
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center mb-6 ${sector.color} group-hover:scale-110 transition-transform`}>
-                      <Target className="w-6 h-6" />
+                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-8 ${sector.color} group-hover:scale-110 transition-transform duration-300 shadow-lg`}>
+                      <Target className="w-7 h-7" />
                     </div>
-                    <h4 className="text-2xl font-black text-secondary mb-2">{sector.title}</h4>
-                    <p className="text-gray-500 leading-relaxed mb-6 font-medium">{sector.desc}</p>
+                    <h4 className="text-2xl font-black text-secondary mb-4">{sector.title}</h4>
+                    <p className="text-gray-500 leading-relaxed mb-8 font-medium">{sector.desc}</p>
                   </div>
-                  <div className="flex justify-end">
-                    <div className="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                      <ArrowUpRight className="w-5 h-5 transform group-hover:rotate-45 transition-transform" />
+                  <div className="flex justify-end mt-auto pt-4 border-t border-gray-50">
+                    <div className="w-12 h-12 rounded-full bg-gray-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                      <ArrowUpRight className="w-5 h-5 transform group-hover:rotate-45 transition-transform duration-300" />
                     </div>
                   </div>
                 </motion.div>
@@ -120,19 +139,62 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 relative overflow-hidden">
-        <div className="absolute inset-0 bg-primary z-0" />
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/3" />
-        <div className="container relative z-10 mx-auto px-4 text-center">
-          <div className="max-w-3xl mx-auto">
-            <Award className="w-20 h-20 text-accent mx-auto mb-8 drop-shadow-lg" />
-            <h2 className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight">هل أنت مستعد للهيمنة؟</h2>
-            <p className="text-xl md:text-2xl text-white/90 mb-10 font-medium">النجاح لا ينتظر. حوّل مؤسستك إلى قوة رقمية لا تقهر باختيار بيريجرين.</p>
-            <Link href="/contact" className="inline-flex items-center gap-3 bg-white text-primary px-10 py-5 rounded-2xl font-black text-lg hover:scale-105 transition-transform shadow-2xl">
-              ابدأ التحول الآن <ArrowLeft className="w-6 h-6" />
-            </Link>
+      {/* Trust Indicators / Mini Approach */}
+      <section className="py-24 bg-white relative">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-3 gap-12 text-center">
+            {[
+              { icon: Cog, title: "هندسة لا تساوم", desc: "أكواد نظيفة وقابلة للتوسع. لا نستخدم القوالب الجاهزة المتهالكة بل نبني نظامك من الصفر ليلائم حجم أعمالك." },
+              { icon: ShieldCheck, title: "استقرار صارم", desc: "نختبر أنظمتنا تحت أقسى ظروف الضغط لضمان عدم تعرض بياناتك لأي ثغرة أو بطء أثناء الاستخدام اليومي." },
+              { icon: Zap, title: "تنفيذ حاسم", desc: "نحترم جداول التسليم. مشاريعنا تُنفذ بخطة زمنية واضحة ومراحل تسليم قابلة للاختبار منذ اليوم الأول." }
+            ].map((feature, idx) => (
+              <motion.div 
+                key={idx}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.1 }}
+                className="p-6"
+              >
+                <div className="w-20 h-20 mx-auto bg-primary/5 text-primary rounded-2xl flex items-center justify-center mb-6">
+                  <feature.icon className="w-10 h-10" />
+                </div>
+                <h4 className="text-2xl font-black text-secondary mb-4">{feature.title}</h4>
+                <p className="text-gray-600 font-medium leading-relaxed">{feature.desc}</p>
+              </motion.div>
+            ))}
           </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="relative py-32 overflow-hidden">
+        <ParallaxBg 
+          src={bgMeshImg} 
+          opacity={0.4} 
+          overlay="bg-secondary mix-blend-normal" 
+          intensity={10}
+        />
+        
+        <div className="container relative z-10 mx-auto px-4 text-center">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="glass-panel max-w-4xl mx-auto rounded-[3rem] p-12 md:p-20 shadow-2xl relative overflow-hidden"
+          >
+            <div className="absolute inset-0 bg-white/40" />
+            <div className="relative z-10">
+              <Award className="w-20 h-20 text-primary mx-auto mb-8" />
+              <h2 className="text-4xl md:text-5xl font-black text-secondary mb-6 tracking-tight">الأنظمة المتهالكة تكلّفك الكثير.</h2>
+              <p className="text-xl text-gray-700 mb-10 font-bold leading-relaxed">
+                كل يوم تستمر فيه بالعمل بأدوات تقنية غير مترابطة هو هدر صريح لمواردك. دعنا نراجع بنيتك التقنية ونوضح لك بالأرقام كيف يمكن تحسينها اليوم.
+              </p>
+              <Link href="/contact" className="inline-flex items-center gap-3 bg-secondary text-white px-10 py-5 rounded-2xl font-black text-lg hover:-translate-y-1 hover:shadow-2xl transition-all duration-300">
+                احجز جلسة تقييم تقني <ArrowLeft className="w-6 h-6" />
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </section>
     </PageWrapper>

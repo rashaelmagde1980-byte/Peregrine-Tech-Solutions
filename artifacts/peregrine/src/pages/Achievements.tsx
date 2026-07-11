@@ -1,47 +1,61 @@
 import React from "react";
 import { PageWrapper } from "@/components/layout/PageWrapper";
+import { ParallaxBg } from "@/components/layout/ParallaxBg";
 import { Trophy, Users, Globe, Zap } from "lucide-react";
 import { motion } from "framer-motion";
+import bgAchievementsImg from "@assets/generated_images/bg-achievements.jpg";
 
 export default function Achievements() {
   const stats = [
-    { icon: Trophy, value: "+50", label: "انتصار رقمي", suffix: "" },
-    { icon: Users, value: "+200", label: "شريك مهيمن", suffix: "" },
-    { icon: Globe, value: "12", label: "دولة نكتسحها", suffix: "" },
-    { icon: Zap, value: "99.9%", label: "صلابة التشغيل", suffix: "%" }
+    { icon: Trophy, value: "+50", label: "نظاماً مفعّلاً", suffix: "" },
+    { icon: Users, value: "+200", label: "مؤسسة تعتمد علينا", suffix: "" },
+    { icon: Globe, value: "12", label: "سوقاً نخدمه", suffix: "" },
+    { icon: Zap, value: "99.9%", label: "استقرار تشغيلي", suffix: "%" }
   ];
 
   return (
     <PageWrapper>
-      <div className="bg-secondary text-white py-24 relative overflow-hidden">
-        <div className="absolute top-0 right-1/4 w-72 h-72 bg-accent/20 rounded-full blur-3xl mix-blend-screen" />
+      <div className="relative py-32 overflow-hidden text-white">
+        <ParallaxBg 
+          src={bgAchievementsImg} 
+          opacity={0.6} 
+          overlay="bg-secondary/95 mix-blend-multiply" 
+          intensity={12}
+        />
+        
         <div className="container mx-auto px-4 text-center relative z-10">
-          <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight">أرقام تسحق التوقعات</h1>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-medium">
-            النجاح الحقيقي لا يُقاس بالكلمات، بل بالأرقام التي تهز الأسواق. هذه سجلات انتصاراتنا مع من وثقوا بـ بيريجرين.
-          </p>
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+          >
+            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight text-glow">الأثر الذي نتركه.</h1>
+            <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto font-medium leading-relaxed">
+              نحن لا نقيس نجاحنا بعدد أسطر الكود، بل بالأثر الملموس الذي نتركه في جداول أرباح عملائنا واستقرار عملياتهم اليومية. الأرقام تتحدث بلغة الكفاءة.
+            </p>
+          </motion.div>
         </div>
       </div>
 
       {/* Stats Counters */}
       <div className="py-20 bg-primary relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9zdmc+')] opacity-30" />
+        <div className="absolute inset-0 bg-noise opacity-30" />
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
             {stats.map((stat, idx) => (
               <motion.div 
                 key={idx}
-                initial={{ opacity: 0, scale: 0.8 }}
+                initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.1, type: "spring" }}
+                transition={{ delay: idx * 0.1, duration: 0.5, type: "spring" }}
                 className="text-center text-white"
               >
-                <div className="w-20 h-20 mx-auto bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mb-6 shadow-lg">
-                  <stat.icon className="w-10 h-10 text-white" />
+                <div className="w-20 h-20 mx-auto bg-white/20 backdrop-blur-md rounded-[1.5rem] flex items-center justify-center mb-6 shadow-xl border border-white/30">
+                  <stat.icon className="w-10 h-10 text-white drop-shadow-md" />
                 </div>
-                <h3 className="text-5xl md:text-6xl font-black mb-3 drop-shadow-md" dir="ltr">{stat.value}</h3>
-                <p className="text-white/90 font-bold text-xl">{stat.label}</p>
+                <h3 className="text-5xl md:text-6xl font-black mb-3 text-glow" dir="ltr">{stat.value}</h3>
+                <p className="text-white/90 font-bold text-xl tracking-wide">{stat.label}</p>
               </motion.div>
             ))}
           </div>
@@ -49,27 +63,42 @@ export default function Achievements() {
       </div>
 
       {/* Timeline / Highlights */}
-      <div className="py-32 bg-white">
-        <div className="container mx-auto px-4 max-w-5xl">
-          <h2 className="text-4xl md:text-5xl font-black text-secondary text-center mb-20 tracking-tight">مسار الهيمنة</h2>
+      <div className="py-32 bg-gray-50 relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[100px] pointer-events-none" />
+        <div className="container mx-auto px-4 max-w-5xl relative z-10">
+          <h2 className="text-4xl md:text-5xl font-black text-secondary text-center mb-20 tracking-tight">مسار نمو موثوق</h2>
           
-          <div className="space-y-16 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-1 before:bg-gradient-to-b before:from-primary/10 before:via-primary before:to-primary/10">
+          <div className="space-y-12 md:space-y-16 relative before:absolute before:inset-0 before:ml-6 md:before:ml-0 md:before:left-1/2 md:before:-translate-x-1/2 before:h-full before:w-1 before:bg-gradient-to-b before:from-primary/20 before:via-primary before:to-primary/20">
             
             {[
-              { year: "2023", title: "اكتساح القطاع الصحي", desc: "نظام إدارة المستشفيات الخاص بنا يصبح العصب المركزي لـ 10 مستشفيات كبرى بضربة واحدة." },
-              { year: "2022", title: "التمدد الجغرافي العنيف", desc: "افتتاح مراكز عملياتنا واختراق أسواق الخليج العربي بأنظمة تقنية لا ترحم." },
-              { year: "2021", title: "تحالفات استراتيجية ضخمة", desc: "عقدنا تحالفات حاسمة مع عمالقة التقنية لنقدم بنى سحابية قادرة على تحمل أعتى الضغوط." },
-              { year: "2020", title: "الانقضاض الأول للصقر", desc: "ولادة بيريجرين برؤية مفادها التدمير الخلاق للأنظمة المتهالكة وبناء تقنية تفرض سيطرتها." }
+              { year: "2023", title: "اعتماد القطاع الصحي", desc: "أثبت نظامنا لإدارة المستشفيات صلابته بعد أن تم اعتماده ليكون العصب المركزي لـ 10 مستشفيات كبرى، مدعوماً بتقارير استقرار تجاوزت الـ 99.9%." },
+              { year: "2022", title: "التمدد الجغرافي المدروس", desc: "افتتاح مراكز دعمنا الإقليمية وبدء تنفيذ مشاريع بنية تحتية برمجية معقدة للشركات في منطقة الخليج العربي بمعايير أمان صارمة." },
+              { year: "2021", title: "تحالفات استراتيجية لضمان الجودة", desc: "توقيع اتفاقيات شراكة موثقة مع مزودي خدمات السحابة العالميين لضمان أقصى سرعات الاستجابة وتأمين بيانات عملائنا الإقليميين." },
+              { year: "2020", title: "التأسيس كشريك هندسي", desc: "انطلاق بيريجرين برؤية واضحة: الاستغناء عن البرمجيات الهشة، وبناء أنظمة صلبة تعتمد عليها الشركات التي ترفض المساومة على جودة عملياتها." }
             ].map((item, idx) => (
-              <div key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                <div className="flex items-center justify-center w-14 h-14 rounded-full border-4 border-white bg-primary text-white shadow-xl shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 relative z-10 group-hover:scale-125 transition-transform">
-                  <Zap className="w-6 h-6" />
+              <div key={idx} className="relative flex flex-col md:flex-row items-center justify-between md:odd:flex-row-reverse group">
+                
+                {/* Center Node */}
+                <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full border-4 border-gray-50 bg-primary text-white shadow-xl flex items-center justify-center z-10 group-hover:scale-110 transition-transform duration-300">
+                  <Zap className="w-5 h-5" />
                 </div>
-                <div className="w-[calc(100%-5rem)] md:w-[calc(50%-3rem)] bg-gray-50 hover:bg-white p-8 rounded-3xl border-2 border-gray-100 hover:border-primary/50 shadow-sm hover:shadow-2xl transition-all duration-300">
-                  <span className="font-black text-accent text-2xl mb-2 block">{item.year}</span>
-                  <h4 className="text-2xl font-black text-secondary mb-3">{item.title}</h4>
-                  <p className="text-gray-600 text-lg font-medium">{item.desc}</p>
-                </div>
+                
+                <motion.div 
+                  initial={{ opacity: 0, x: idx % 2 === 0 ? 30 : -30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  transition={{ duration: 0.6 }}
+                  className="w-full pl-16 md:pl-0 md:w-[calc(50%-4rem)]"
+                >
+                  <div className="bg-white p-8 md:p-10 rounded-[2rem] border border-gray-100 shadow-[0_10px_40px_rgb(0,0,0,0.04)] hover:shadow-[0_20px_50px_rgb(0,0,0,0.08)] hover:border-primary/30 transition-all duration-300">
+                    <span className="font-black text-accent text-2xl mb-3 block">{item.year}</span>
+                    <h4 className="text-2xl font-black text-secondary mb-4">{item.title}</h4>
+                    <p className="text-gray-600 text-lg font-medium leading-relaxed">{item.desc}</p>
+                  </div>
+                </motion.div>
+                
+                {/* Empty space for the other side */}
+                <div className="hidden md:block w-[calc(50%-4rem)]" />
               </div>
             ))}
             
