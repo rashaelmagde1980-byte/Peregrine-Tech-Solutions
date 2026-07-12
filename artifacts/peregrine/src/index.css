@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -50,41 +50,42 @@
 }
 
 :root {
-  --background: 41 20% 98%;
-  --foreground: 170 54% 11%;
+  /* Very Dark Green / Near Black background */
+  --background: 170 40% 4%; 
+  --foreground: 0 0% 100%;
   
-  --card: 0 0% 100%;
-  --card-foreground: 170 54% 11%;
-  --card-border: 41 20% 90%;
+  --card: 170 30% 6%;
+  --card-foreground: 0 0% 100%;
+  --card-border: 170 30% 12%;
   
-  --popover: 0 0% 100%;
-  --popover-foreground: 170 54% 11%;
-  --popover-border: 41 20% 90%;
+  --popover: 170 40% 4%;
+  --popover-foreground: 0 0% 100%;
+  --popover-border: 170 30% 12%;
   
-  --primary: 170 54% 11%; /* Dark Green #0d2b26 */
-  --primary-foreground: 0 0% 100%;
+  --primary: 41 54% 54%; /* Gold */
+  --primary-foreground: 170 40% 4%; /* Near black */
   
-  --secondary: 170 54% 11%; /* Dark Green */
-  --secondary-foreground: 41 54% 80%; /* Light Gold */
+  --secondary: 170 30% 10%; /* Slightly lighter dark green */
+  --secondary-foreground: 0 0% 100%;
   
-  --muted: 41 20% 96%;
-  --muted-foreground: 170 20% 40%;
+  --muted: 170 30% 8%;
+  --muted-foreground: 170 10% 65%;
   
-  --accent: 41 54% 54%; /* Gold/Bronze #c9a24b */
-  --accent-foreground: 170 54% 11%;
+  --accent: 41 54% 54%; /* Gold/Bronze */
+  --accent-foreground: 170 40% 4%;
   
   --destructive: 0 84.2% 60.2%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 41 20% 90%;
-  --input: 41 20% 90%;
+  --border: 170 30% 12%;
+  --input: 170 30% 12%;
   --ring: 41 54% 54%;
 
   --app-font-sans: 'Cairo', sans-serif;
   --app-font-serif: 'Cairo', serif;
   --app-font-mono: Menlo, monospace;
   
-  --radius: 0.5rem;
+  --radius: 2rem; /* Pill-shaped aesthetic */
 }
 
 @layer base {
@@ -104,28 +105,30 @@ html {
 
 @layer utilities {
   .bg-noise {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='0.05' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     pointer-events: none;
   }
   
   .glass-panel {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+    background: rgba(10, 20, 18, 0.4);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
   }
   
   .dark-glass-panel {
-    background: rgba(15, 23, 42, 0.5);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    background: rgba(5, 10, 9, 0.6);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.03);
   }
 
   .text-glow {
-    text-shadow: 0 0 20px rgba(201, 162, 75, 0.4);
+    text-shadow: 0 0 30px rgba(201, 162, 75, 0.2);
+  }
+  
+  .gradient-gold {
+    @apply text-transparent bg-clip-text bg-gradient-to-l from-[#c9a24b] to-[#e8c882];
   }
 }
 

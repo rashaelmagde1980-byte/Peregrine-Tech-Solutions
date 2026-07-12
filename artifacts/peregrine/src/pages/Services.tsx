@@ -48,29 +48,41 @@ export default function Services() {
   return (
     <PageWrapper>
       {/* Header */}
-      <div className="relative py-32 overflow-hidden text-white">
-        <ParallaxBg 
-          src={bgServicesImg} 
-          opacity={0.5} 
-          overlay="bg-secondary/95 mix-blend-multiply" 
-        />
+      <div className="relative pt-32 pb-20 overflow-hidden bg-background">
+        <div className="absolute inset-0 bg-noise opacity-50 mix-blend-overlay"></div>
         <div className="container relative z-10 mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
+            className="max-w-4xl mx-auto flex flex-col items-center"
           >
-            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight text-glow">خدمات هندسية رصينة.</h1>
-            <p className="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto font-medium leading-relaxed">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 mb-8">
+              <span className="text-xs font-bold tracking-widest uppercase text-white/80">خدماتنا</span>
+            </div>
+            
+            <h1 className="text-5xl md:text-7xl font-black mb-6 tracking-tight text-white">
+              خدمات هندسية <span className="gradient-gold">رصينة.</span>
+            </h1>
+            <p className="text-xl md:text-2xl text-gray-400 max-w-3xl mx-auto font-medium leading-relaxed mb-10">
               نحن نوفر لشركتك الترسانة التقنية الدقيقة التي تحتاجها للعمل باستقرار، وتوسيع نطاق أعمالك دون قلق من البنية التحتية.
             </p>
+            
+            <div className="flex flex-col sm:flex-row items-center gap-4">
+              <Link href="/contact" className="inline-flex items-center justify-center gap-3 bg-primary text-primary-foreground px-8 py-4 rounded-full font-bold text-lg hover:bg-primary/90 transition-all hover:gap-4 w-full sm:w-auto">
+                اطلب استشارة تقنية <ArrowLeft className="w-5 h-5" />
+              </Link>
+              <Link href="/products" className="inline-flex items-center justify-center gap-3 border border-white/20 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white/5 transition-all w-full sm:w-auto">
+                تصفح المنتجات
+              </Link>
+            </div>
           </motion.div>
         </div>
       </div>
 
       {/* Services List */}
-      <div className="py-24 bg-gray-50">
-        <div className="container mx-auto px-4">
+      <div className="py-24 bg-card border-t border-white/5 relative overflow-hidden">
+        <div className="container mx-auto px-4 relative z-10">
           <div className="space-y-16">
             {services.map((service, idx) => (
               <motion.div 
@@ -79,32 +91,32 @@ export default function Services() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6 }}
-                className="bg-white p-8 md:p-12 rounded-[2.5rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:border-primary/20 transition-all group"
+                className="bg-background p-8 md:p-12 rounded-[2.5rem] border border-white/5 hover:border-primary/20 transition-all group"
               >
                 <div className={`flex flex-col lg:flex-row gap-10 lg:gap-16 items-start`}>
                   <div className="w-full lg:w-1/3 flex flex-col items-start gap-6">
-                    <div className="w-24 h-24 bg-primary/5 text-primary rounded-3xl flex items-center justify-center relative overflow-hidden group-hover:bg-primary group-hover:text-white transition-colors duration-500 shadow-inner">
+                    <div className="w-24 h-24 bg-white/5 text-primary rounded-3xl flex items-center justify-center relative overflow-hidden group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-500 border border-white/10">
                       <service.icon className="w-12 h-12 relative z-10" strokeWidth={1.5} />
                     </div>
-                    <h2 className="text-3xl font-black text-secondary tracking-tight leading-tight">{service.title}</h2>
+                    <h2 className="text-3xl font-black text-white tracking-tight leading-tight">{service.title}</h2>
                   </div>
                   
                   <div className="w-full lg:w-2/3 space-y-8">
-                    <p className="text-xl text-gray-600 leading-relaxed font-medium">
+                    <p className="text-xl text-gray-400 leading-relaxed font-medium">
                       {service.desc}
                     </p>
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {service.features.map((feature, fIdx) => (
-                        <div key={fIdx} className="flex items-center gap-3 bg-gray-50 p-4 rounded-xl border border-gray-100">
-                          <CheckCircle2 className="w-6 h-6 text-accent shrink-0" />
-                          <span className="text-gray-800 font-bold">{feature}</span>
+                        <div key={fIdx} className="flex items-center gap-3 bg-white/5 p-4 rounded-xl border border-white/5">
+                          <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
+                          <span className="text-gray-300 font-bold">{feature}</span>
                         </div>
                       ))}
                     </div>
 
                     <div className="pt-4">
-                      <Link href="/contact" className="inline-flex font-bold text-primary hover:text-secondary text-lg transition-colors items-center gap-2 px-6 py-3 bg-primary/5 rounded-xl hover:bg-primary/10">
+                      <Link href="/contact" className="inline-flex font-bold text-primary hover:text-white text-lg transition-colors items-center gap-2 px-6 py-3 bg-primary/10 rounded-full hover:bg-primary/20">
                         اطلب تقييماً لهذه الخدمة <ArrowLeft className="w-5 h-5" />
                       </Link>
                     </div>

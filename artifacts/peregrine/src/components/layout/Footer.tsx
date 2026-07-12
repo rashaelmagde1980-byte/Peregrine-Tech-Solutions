@@ -10,12 +10,15 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           
           <div className="space-y-6">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-flex items-center gap-3 group">
               <img 
                 src={logoImg} 
                 alt="Peregrine Logo" 
-                className="h-16 w-auto rounded object-contain" 
+                className="h-12 w-auto rounded object-contain transition-transform group-hover:scale-105" 
               />
+              <span className="font-bold font-bold text-3xl tracking-[0.1em] text-primary uppercase mt-1">
+                Peregrine
+              </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed">
               حلول تقنية متكاملة ومبتكرة تخدم الشركات وتدفع بها نحو المستقبل بسرعة ودقة كالصقر.
