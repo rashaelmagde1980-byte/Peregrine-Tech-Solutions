@@ -27,7 +27,7 @@ export const SECTORS_DATA = [
     title: "التعليم العالي والمدارس", 
     icon: GraduationCap,
     desc: "منصات إدارة أكاديمية تتجاوز تسجيل الحضور؛ نحن نبني أنظمة تحلل بيانات آلاف الطلاب في الوقت الفعلي لدعم اتخاذ القرار المؤسسي.", 
-    color: "bg-blue-50 text-blue-600",
+    color: "bg-primary/5 text-primary",
     image: sectorEducationImg
   },
   { 
@@ -35,7 +35,7 @@ export const SECTORS_DATA = [
     title: "الرعاية الصحية والمستشفيات", 
     icon: Stethoscope,
     desc: "نبرمج دقة تنقذ الأرواح. أنظمة مستشفيات تلغي التداخل الورقي، وتؤمّن ملفات المرضى، وتنظم عمل المختبرات والصيدليات بصرامة مطلقة.", 
-    color: "bg-teal-50 text-teal-600",
+    color: "bg-accent/10 text-accent-foreground",
     image: sectorHealthImg
   },
   { 
@@ -43,7 +43,7 @@ export const SECTORS_DATA = [
     title: "إدارة المؤسسات الكبرى", 
     icon: Briefcase,
     desc: "أنظمة ERP مخصصة تمنح مجالس الإدارات رؤية بانورامية حية؛ لتربط الحسابات بالموارد البشرية وسلاسل الإمداد في واجهة قرار مركزية.", 
-    color: "bg-purple-50 text-purple-600",
+    color: "bg-primary/5 text-primary",
     image: sectorManagementImg
   },
   { 
@@ -51,7 +51,7 @@ export const SECTORS_DATA = [
     title: "الأمن السيبراني والدفاع", 
     icon: ShieldAlert,
     desc: "نحن لا نبيع مضادات فيروسات؛ نحن نبني جدراناً استباقية ومراكز عمليات (SOC) تعزل شبكتك الحساسة عن أي محاولات اختراق أو تسريب.", 
-    color: "bg-slate-50 text-slate-800",
+    color: "bg-accent/10 text-accent-foreground",
     image: sectorCyberImg
   },
   { 
@@ -59,7 +59,7 @@ export const SECTORS_DATA = [
     title: "المدن والمصانع الذكية", 
     icon: Cpu,
     desc: "ندخل مصانعك في حقبة إنترنت الأشياء (IoT). أتمتة صناعية تجمع بيانات الأجهزة للتنبؤ بأعطال المعدات وتوفير هدر الطاقة الضخم.", 
-    color: "bg-orange-50 text-orange-600",
+    color: "bg-primary/5 text-primary",
     image: sectorSmartImg
   },
   { 
@@ -67,7 +67,7 @@ export const SECTORS_DATA = [
     title: "الذكاء الاصطناعي المؤسسي", 
     icon: BrainCircuit,
     desc: "نحوّل سجلات بياناتك الخام إلى خوارزميات تتوقع اتجاهات السوق، وتحلل سلوك عملائك لتصنع استراتيجيات نمو تنافسية مدمرة.", 
-    color: "bg-indigo-50 text-indigo-600",
+    color: "bg-accent/10 text-accent-foreground",
     image: sectorAiImg
   }
 ];

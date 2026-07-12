@@ -8,12 +8,12 @@ import heroTechImg from "@assets/generated_images/hero-tech.jpg";
 import bgMeshImg from "@assets/generated_images/bg-mesh.jpg";
 
 const SECTORS = [
-  { id: "education", title: "التعليم", desc: "أنظمة تدير آلاف الطلاب وتراقب الأداء الأكاديمي لحظة بلحظة، دون أي أعطال في أوقات الذروة.", color: "bg-blue-50 text-blue-600 shadow-blue-500/20" },
-  { id: "health", title: "الصحة", desc: "سجلات طبية إلكترونية وحجوزات دقيقة تقلل من وقت الانتظار وتلغي الأخطاء الورقية تماماً.", color: "bg-teal-50 text-teal-600 shadow-teal-500/20" },
-  { id: "management", title: "الإدارة", desc: "أتمتة شاملة للموارد البشرية والمالية؛ لتتخذ قراراتك بناءً على تقارير حية، لا تخمينات.", color: "bg-purple-50 text-purple-600 shadow-purple-500/20" },
-  { id: "cybersecurity", title: "الأمن السيبراني", desc: "جدران حماية استباقية وتشفير معقد يضمن بقاء بيانات عملائك الحساسة بعيدة عن متناول المخترقين.", color: "bg-slate-50 text-slate-800 shadow-slate-500/20" },
-  { id: "smart-solutions", title: "الحلول الذكية", desc: "ربط أجهزة مصنعك أو منشأتك بإنترنت الأشياء (IoT) لتراقب استهلاك الطاقة وتتوقع الصيانة قبل حدوث العطل.", color: "bg-orange-50 text-orange-600 shadow-orange-500/20" },
-  { id: "ai", title: "الذكاء الاصطناعي", desc: "خوارزميات مخصصة تحلل تاريخ مبيعاتك وتتوقع اتجاهات السوق، لتسبق منافسيك بخطوة دائماً.", color: "bg-indigo-50 text-indigo-600 shadow-indigo-500/20" }
+  { id: "education", title: "التعليم", desc: "أنظمة تدير آلاف الطلاب وتراقب الأداء الأكاديمي لحظة بلحظة، دون أي أعطال في أوقات الذروة.", color: "bg-primary/5 text-primary shadow-primary/20" },
+  { id: "health", title: "الصحة", desc: "سجلات طبية إلكترونية وحجوزات دقيقة تقلل من وقت الانتظار وتلغي الأخطاء الورقية تماماً.", color: "bg-accent/10 text-accent-foreground shadow-accent/20" },
+  { id: "management", title: "الإدارة", desc: "أتمتة شاملة للموارد البشرية والمالية؛ لتتخذ قراراتك بناءً على تقارير حية، لا تخمينات.", color: "bg-primary/5 text-primary shadow-primary/20" },
+  { id: "cybersecurity", title: "الأمن السيبراني", desc: "جدران حماية استباقية وتشفير معقد يضمن بقاء بيانات عملائك الحساسة بعيدة عن متناول المخترقين.", color: "bg-accent/10 text-accent-foreground shadow-accent/20" },
+  { id: "smart-solutions", title: "الحلول الذكية", desc: "ربط أجهزة مصنعك أو منشأتك بإنترنت الأشياء (IoT) لتراقب استهلاك الطاقة وتتوقع الصيانة قبل حدوث العطل.", color: "bg-primary/5 text-primary shadow-primary/20" },
+  { id: "ai", title: "الذكاء الاصطناعي", desc: "خوارزميات مخصصة تحلل تاريخ مبيعاتك وتتوقع اتجاهات السوق، لتسبق منافسيك بخطوة دائماً.", color: "bg-accent/10 text-accent-foreground shadow-accent/20" }
 ];
 
 export default function Home() {
@@ -46,7 +46,7 @@ export default function Home() {
               className="text-5xl md:text-7xl font-black leading-[1.1] mb-6 tracking-tight text-glow"
             >
               نبني التكنولوجيا التي <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-accent">تُدير أعمالك بكفاءة.</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-accent/50 to-accent">تُدير أعمالك بكفاءة.</span>
             </motion.h1>
 
             <motion.p 
@@ -64,7 +64,7 @@ export default function Home() {
               transition={{ delay: 0.4, duration: 0.6, ease: "easeOut" }}
               className="flex flex-wrap items-center gap-5"
             >
-              <Link href="/what-we-do" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-2xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_40px_-10px_rgba(0,119,255,0.6)] flex items-center gap-2">
+              <Link href="/what-we-do" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-2xl font-bold transition-all hover:-translate-y-1 shadow-[0_10px_40px_-10px_rgba(201,162,75,0.6)] flex items-center gap-2">
                 تعرف على آلية عملنا <ArrowLeft className="w-5 h-5" />
               </Link>
               <Link href="/contact" className="dark-glass-panel hover:bg-white/10 text-white px-8 py-4 rounded-2xl font-bold transition-all hover:-translate-y-1">

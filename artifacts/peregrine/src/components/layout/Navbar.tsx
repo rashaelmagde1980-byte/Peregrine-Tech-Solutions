@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import logoImg from "@assets/New_Logo_Production_1783852156163.jpeg";
 
 const NAV_LINKS = [
   { href: "/", label: "الرئيسية" },
@@ -21,18 +22,17 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+    <nav className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-gray-100 shadow-sm">
       <div className="container mx-auto px-4 md:px-8">
         <div className="flex h-20 items-center justify-between">
           
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform shadow-lg shadow-primary/30">
-              <span className="font-bold text-xl">P</span>
-            </div>
-            <span className="font-bold text-2xl tracking-tight text-secondary">
-              Peregrine
-            </span>
+          <Link href="/" className="flex items-center group">
+            <img 
+              src={logoImg} 
+              alt="Peregrine Logo" 
+              className="h-12 w-auto rounded object-contain transition-transform group-hover:scale-105" 
+            />
           </Link>
 
           {/* Desktop Nav */}

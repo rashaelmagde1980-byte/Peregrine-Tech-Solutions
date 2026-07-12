@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "wouter";
 import { Facebook, Instagram, Mail, Phone, MapPin, ArrowLeft } from "lucide-react";
+import logoImg from "@assets/New_Logo_Production_1783852156163.jpeg";
 
 export function Footer() {
   return (
@@ -9,12 +10,13 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           
           <div className="space-y-6">
-            <div className="flex items-center gap-2">
-              <div className="w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center shadow-lg">
-                <span className="font-bold text-xl">P</span>
-              </div>
-              <span className="font-bold text-2xl tracking-tight">Peregrine</span>
-            </div>
+            <Link href="/" className="inline-block">
+              <img 
+                src={logoImg} 
+                alt="Peregrine Logo" 
+                className="h-16 w-auto rounded object-contain" 
+              />
+            </Link>
             <p className="text-gray-400 text-sm leading-relaxed">
               حلول تقنية متكاملة ومبتكرة تخدم الشركات وتدفع بها نحو المستقبل بسرعة ودقة كالصقر.
             </p>

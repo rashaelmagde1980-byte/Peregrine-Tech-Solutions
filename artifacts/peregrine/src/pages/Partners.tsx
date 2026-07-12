@@ -15,8 +15,8 @@ export default function Partners() {
       role: "شريك البنية التحتية السحابية",
       icon: Cloud,
       desc: "نتعاون مع نيكساس لاستضافة بيانات عملائنا الحساسة على خوادم فائقة الأمان والسرعة. تضمن هذه الشراكة قدرة أنظمتنا على تحمل الملايين من العمليات المتزامنة باستقرار تشغيلي يبلغ 99.9%.",
-      color: "text-blue-500",
-      bg: "bg-blue-50"
+      color: "text-primary",
+      bg: "bg-primary/10"
     },
     {
       id: "aegisshield",
@@ -25,8 +25,8 @@ export default function Partners() {
       role: "مزود حلول التشفير المتقدمة",
       icon: Shield,
       desc: "شراكتنا مع إيجيس تتيح لنا دمج طبقات حماية بمقاييس عسكرية في كافة أنظمتنا الإدارية والمالية. نحن نضمن بقاء بياناتك المالية وسجلات عملائك في بيئة مشفرة ومغلقة تماماً.",
-      color: "text-emerald-500",
-      bg: "bg-emerald-50"
+      color: "text-accent",
+      bg: "bg-accent/20"
     },
     {
       id: "menasystems",
@@ -35,8 +35,8 @@ export default function Partners() {
       role: "الشريك الإقليمي لتكامل الأنظمة",
       icon: Network,
       desc: "من خلال شبكة مينا سيستمز الواسعة وخبرتها اللوجستية، نتمكن من نشر، تركيب، ودعم معداتنا وبرمجياتنا للعملاء الكبار بسلاسة تامة في 12 دولة بمنطقة الشرق الأوسط.",
-      color: "text-purple-500",
-      bg: "bg-purple-50"
+      color: "text-primary",
+      bg: "bg-primary/10"
     }
   ];
 
